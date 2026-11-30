@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedControl | Teste da câmera</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <h2 style="margin-bottom:6px;">Teste da câmera e do rosto</h2>
+    <p class="tagline" style="margin-bottom:18px;">Esta página não precisa do servidor nem do banco. Serve só para ver se a detecção funciona neste computador.</p>
+
+    <button class="primary btn-block" id="btnTeste">1. Capturar meu rosto</button>
+    <button class="secondary btn-block" id="btnComparar" style="margin-top:10px;" disabled>2. Capturar de novo e comparar</button>
+    <pre id="diag" style="margin-top:16px;white-space:pre-wrap;font-size:13px;background:#f1f5fb;padding:12px;border-radius:10px;">Clique no botão 1 para começar.</pre>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop face" id="faceBackdrop">
+    <div class="modal wide">
+      <h3 id="faceTitle"></h3>
+      <p id="faceDesc"></p>
+      <div class="camera-box" id="faceBox">
+        <video id="faceVideo" autoplay playsinline muted></video>
+        <canvas class="ov" id="faceOv"></canvas>
+      </div>
+      <div id="faceStatus" class="camera-status">Aguardando enquadramento...</div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="finishFace(null)">Cancelar</button>
+        <button type="button" class="primary" id="faceShoot" onclick="faceShoot()" disabled>Confirmar Biometria</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Funções mínimas (esta página não usa o app.js, que depende do banco)
+    const $ = (id) => document.getElementById(id);
+    function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 4000); }
+  </script>
+  <script src="js/face-engine.js"></script>
+  <script>
+    let primeira = null;
+    const diag = (t) => { $('diag').textContent = t; };
+    const distancia = (a, b) => Math.sqrt(a.reduce((s, x, i) => s + (x - b[i]) ** 2, 0));
+    const estadoIA = () => `Estado da IA: ${Engine.state}${Engine.fonte ? ' (modelos de ' + Engine.fonte + ')' : ''}${Engine.erro ? '\nMotivo: ' + Engine.erro : ''}`;
+
+    $('btnTeste').onclick = async () => {
+      diag('Abrindo a câmera…');
+      const d = await captureFace('Teste 1: capture seu rosto', 'Olhe de frente para a câmera.');
+      if (!d) return diag(`❌ Não foi possível capturar o rosto.\n${estadoIA()}`);
+      primeira = d;
+      $('btnComparar').disabled = false;
+      diag(`✅ Rosto detectado! (${d.length} valores)\n${estadoIA()}\n\nAgora clique no botão 2 para testar o reconhecimento.`);
+    };
+
+    $('btnComparar').onclick = async () => {
+      const d = await captureFace('Teste 2: capture de novo', 'Mesmo rosto, mesma pessoa.');
+      if (!d) return diag(`❌ Não foi possível capturar o rosto.\n${estadoIA()}`);
+      const dist = distancia(primeira, d);
+      diag(`Distância entre as duas capturas: ${dist.toFixed(3)}\n` +
+        (dist < 0.55 ? '✅ Reconheceu como a MESMA pessoa (limite do sistema: 0.55).' : '❌ NÃO reconheceu como a mesma pessoa (limite: 0.55). Tente com mais luz e de frente.') +
+        `\n${estadoIA()}`);
+    };
+  </script>
+</body>
+</html>

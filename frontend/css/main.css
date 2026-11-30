@@ -1,0 +1,103 @@
+:root {
+  --navy: #0b2442;
+  --navy2: #12365d;
+  --blue: #0877e8;
+  --blue2: #eaf4ff;
+  --bg: #f3f7fb;
+  --text: #172b43;
+  --muted: #718198;
+  --line: #e3ebf3;
+  --green: #12805c;
+  --greenbg: #e7f8f0;
+  --orange: #b96a0b;
+  --orangebg: #fff4df;
+  --red: #c93545;
+  --redbg: #fff0f1;
+  --purple: #6f42c1;
+  --purplebg: #f3ebff;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+
+button, input, select { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 650; transition: .15s; }
+button:hover { filter: brightness(.95); transform: translateY(-1px); }
+
+.primary { background: var(--blue); color: #fff; }
+.secondary { background: #edf3f9; color: var(--navy); }
+.danger { background: var(--redbg); color: var(--red); }
+.danger-btn { background: var(--red); color: white; padding: 8px 12px; font-size: 12px; }
+.danger-btn:hover { background: #a72332; }
+.btn-sm { padding: 6px 10px; font-size: 11px; }
+
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; background: linear-gradient(180deg, var(--navy), #071a30); color: white; padding: 24px 16px; flex-shrink: 0; }
+.brand { font-weight: 900; font-size: 27px; letter-spacing: -1px; padding: 0 12px 6px; }
+.brand span { color: #42b6ff; }
+.tagline { font-size: 11px; color: #b8c9dc; padding: 0 12px 28px; }
+
+.nav-label { font-size: 10px; letter-spacing: 1.5px; color: #7f9ab8; padding: 0 12px 9px; text-transform: uppercase; }
+.nav { display: flex; align-items: center; gap: 11px; color: #c9d7e7; padding: 12px; border-radius: 10px; margin: 3px 0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.nav:hover, .nav.active { background: #0a6cce; color: white; }
+.nav.danger-nav:hover { background: var(--red); color: white; }
+
+.main { flex: 1; min-width: 0; }
+.topbar { height: 74px; background: white; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; position: sticky; top: 0; z-index: 5; }
+.crumb { font-size: 13px; color: var(--muted); }
+.user { display: flex; gap: 10px; align-items: center; font-size: 12px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #dcecff; color: var(--navy); display: grid; place-items: center; font-weight: 800; }
+.content { padding: 28px; max-width: 1500px; margin: auto; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+.eyebrow { color: var(--blue); font-weight: 800; font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; }
+.h1 { font-size: 26px; letter-spacing: -.8px; margin: 5px 0 7px; }
+
+.grid { display: grid; gap: 16px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 19px; box-shadow: 0 3px 10px rgba(21,55,88,.025); min-width: 0; }
+.highlight-card { border-top: 4px solid var(--blue); }
+.two-col { grid-template-columns: 1.1fr 1.3fr; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th { text-align: left; font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+td { font-size: 12px; padding: 12px 10px; border-bottom: 1px solid #edf1f5; }
+
+/* Status Personalizados do Paciente */
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 30px; padding: 5px 10px; font-size: 11px; font-weight: 750; }
+.pill.orange { background: var(--orangebg); color: var(--orange); } /* Aguardando */
+.pill.blue { background: var(--blue2); color: var(--blue); }     /* Em Atendimento */
+.pill.green { background: var(--greenbg); color: var(--green); }   /* Atendimento Encerrado */
+.pill.gray { background: #e2e8f0; color: #475569; }              /* Saiu da Unidade */
+.pill.red { background: var(--redbg); color: var(--red); }
+
+.badge { background: #e1efff; color: var(--navy); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+.toast { position: fixed; right: 24px; bottom: 24px; background: #102c4c; color: white; padding: 14px 18px; border-radius: 12px; z-index: 20; display: none; }
+.toast.show { display: block; }
+
+.modal-backdrop { position: fixed; inset: 0; background: #06192dcc; display: none; align-items: center; justify-content: center; padding: 20px; z-index: 30; }
+.modal-backdrop.show { display: flex; }
+.modal { width: min(470px, 100%); background: white; border-radius: 18px; padding: 25px; }
+.modal.wide { width: min(520px, 100%); }
+
+
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #f5a524; }
+.dot.ready { background: #2fd08f; }
+.dot.error { background: #ff6b78; }
+.side-note { margin-top: 20px; padding: 10px; background: #12365d; border-radius: 8px; font-size: 11px; color: #cfdeef; }
+/* Identidade visual MedControl */
+.brand-logo { display:block; width:190px; max-width:100%; height:auto; }
+.sidebar .brand { padding:0 8px 10px; }
+
+/* ---------- Câmera (reconhecimento facial) ---------- */
+.modal-backdrop .modal { max-height: 94vh; overflow-y: auto; }
+.camera-box { position: relative; width: 100%; max-width: 400px; margin: 12px auto; background: #0b1b33; border-radius: 12px; overflow: hidden; }
+.camera-box video { display: block; width: 100%; height: auto; }
+.camera-box .ov, .camera-box canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.camera-status { font-size: 13px; text-align: center; min-height: 20px; margin-bottom: 8px; color: #44557a; }

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedControl | Painel do Médico</title>
+    <link rel="stylesheet" href="css/medico.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Botões, janelas, mensagens e câmera (o medico.css não tem estes) */
+        button.primary, button.secondary, button.danger-btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-family: inherit; cursor: pointer; font-size: 14px; }
+        button.primary { background: #1f6feb; color: #fff; }
+        button.primary:hover { background: #1a5fcc; }
+        button.secondary { background: #e8eefb; color: #142b4e; }
+        button.danger-btn { background: #d64545; color: #fff; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+        .btn-sm { padding: 7px 12px; font-size: 13px; }
+        .hint { font-size: 12px; color: #6b7a99; }
+        .status.red { background: #fde8e8; color: #b42318; }
+        .welcome-actions { margin-left: auto; text-align: right; }
+        .welcome { align-items: center; }
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #102d52; color: #fff; padding: 12px 18px; border-radius: 10px; opacity: 0; pointer-events: none; transition: .25s; z-index: 80; max-width: 90vw; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(10, 25, 50, .55); display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px; }
+        .modal-backdrop.show { display: flex; }
+        .modal { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 440px; max-height: 92vh; overflow: auto; }
+        .modal.wide { max-width: 540px; }
+        .modal h3 { margin-bottom: 6px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+        .camera-box { position: relative; background: #0b1b33; border-radius: 12px; overflow: hidden; margin: 12px 0; }
+        .camera-box video { width: 100%; display: block; }
+        .camera-box .ov { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .camera-status { font-size: 13px; color: #44557a; text-align: center; min-height: 20px; }
+        .empty { padding: 18px; color: #6b7a99; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">♡</div>
+            <h2>Med<span>Control</span></h2>
+        </div>
+
+        <p class="menu-label">MENU PRINCIPAL</p>
+
+        <nav>
+            <button class="menu-item active" data-page="inicio">⌂ <span>Visão Geral</span></button>
+            <button class="menu-item" data-page="pacientes">♟ <span>Meus Pacientes</span></button>
+            <button class="menu-item" data-page="historico">◷ <span>Histórico</span></button>
+            <button class="menu-item" data-page="fluxos">⇄ <span>Farmácia e Repouso</span></button>
+        </nav>
+
+        <button class="logout" onclick="logout()">↪ <span>Sair do sistema</span></button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Painel do Médico</h1>
+                <p>Bem-vindo ao MedControl</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="medAvatar">?</div>
+                <div>
+                    <strong id="medNome">Carregando...</strong>
+                    <small id="medEspec">Médico</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============ VISÃO GERAL ============ -->
+        <section id="inicio" class="page active">
+            <div class="welcome">
+                <div class="welcome-icon">✚</div>
+                <div>
+                    <h2 id="welcomeTitle">Olá!</h2>
+                    <p id="pontoTexto">Verificando seu ponto...</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="primary" id="btnPonto" onclick="clockByFace()">Bater ponto (rosto)</button>
+                    <div class="hint" style="margin-top:6px;">O ponto é conferido por biometria facial</div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><span class="stat-icon">♟</span><h2 id="stAtendidos">0</h2><p>Atendidos hoje</p></div>
+                <div class="stat-card"><span class="stat-icon">▦</span><h2 id="stEmAtendimento">0</h2><p>Em atendimento agora</p></div>
+                <div class="stat-card"><span class="stat-icon">◷</span><h2 id="stFila">0</h2><p>Aguardando na fila</p></div>
+                <div class="stat-card"><span class="stat-icon">↻</span><h2 id="stRetornos">0</h2><p>Retornos na fila</p></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Fila de pacientes — <span id="filaEspec"></span></h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Código</th><th>Paciente</th><th>Queixa</th><th>Chegada</th><th>Situação</th><th>Ação</th></tr></thead>
+                            <tbody id="filaTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><h3>Em atendimento agora</h3></div>
+                    <div id="agoraLista"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MEUS PACIENTES ============ -->
+        <section id="pacientes" class="page">
+            <div class="panel">
+                <div class="panel-header"><h3>Meus Pacientes</h3></div>
+                <p class="section-description">Pacientes que você chamou e que ainda estão em atendimento.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Paciente</th><th>Queixa</th><th>Situação</th><th>Ação</th></tr></thead>
+                        <tbody id="meusTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FLUXO FARMÁCIA E REPOUSO ============ -->
+        <section id="fluxos" class="page">
+            <div class="panel">
+                <div class="panel-header"><h3>Farmácia e repouso</h3></div>
+                <p class="section-description">Acompanhe as orientações registradas no atendimento. Após a medicação, encaminhe para o repouso e, ao terminar, libere para a recepção.</p>
+                <div class="table-wrapper">
+                    <table><thead><tr><th>Paciente</th><th>Orientação médica</th><th>Repouso</th><th>Etapa</th><th>Ação</th></tr></thead>
+                    <tbody id="fluxosTable"></tbody></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ HISTÓRICO ============ -->
+        <section id="historico" class="page">
+            <div class="panel">
+                <div class="panel-header"><h3>Histórico de Atendimentos</h3></div>
+                <p class="section-description">Seus atendimentos já encerrados.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Paciente</th><th>Início</th><th>Fim</th><th>Duração</th><th>Destino</th><th>Obs.</th></tr></thead>
+                        <tbody id="histTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalContent"></div></div>
+
+<div class="modal-backdrop" id="faceBackdrop">
+    <div class="modal wide">
+        <h3 id="faceTitle"></h3>
+        <p id="faceDesc" class="hint"></p>
+        <div class="camera-box" id="faceBox">
+            <video id="faceVideo" autoplay playsinline muted></video>
+            <canvas class="ov" id="faceOv"></canvas>
+        </div>
+        <div id="faceStatus" class="camera-status">Aguardando enquadramento...</div>
+        <div class="modal-actions">
+            <button type="button" class="secondary" onclick="finishFace(null)">Cancelar</button>
+            <button type="button" class="primary" id="faceShoot" onclick="faceShoot()" disabled>Confirmar Biometria</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/face-engine.js"></script>
+<script src="js/medico.js"></script>
+</body>
+</html>

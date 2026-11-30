@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedControl | Módulo Recepção</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/recepcao.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img src="img/medcontrol-logo.svg" alt="MedControl" class="brand-logo"></div>
+      <div class="tagline">Recepção & Triagem</div>
+      <div class="nav-label">Menu Principal</div>
+      <div class="nav active" data-page="painel">▤ &nbsp; Painel da Recepção</div>
+      <div class="nav" data-page="pacientes">♙ &nbsp; Pacientes na Unidade</div>
+      <div class="nav" data-page="atendimentos">✚ &nbsp; Atendimentos e Histórico</div>
+      <div class="nav" data-page="cadmedico">♧ &nbsp; Equipe Médica</div>
+      <div class="nav" data-page="ponto">◷ &nbsp; Registro de Ponto</div>
+      <div class="nav danger-nav" onclick="logout()">⎋ &nbsp; Sair</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-btn" id="menuBtn">☰</button>
+          <div class="crumb"><span id="unitName">Unidade de Pronto Atendimento</span> / <strong id="crumb">Gestão da Recepção</strong></div>
+        </div>
+        <div class="user">
+          <div class="avatar" id="userAvatar">REC</div>
+          <div class="user-name"><strong id="userNome">Recepção</strong><br><span style="color:var(--muted)" id="userPerfil">Atendimento Geral</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Aba Painel da Recepção -->
+        <section class="page active" id="page-painel">
+          <div class="title-row">
+            <div>
+              <div class="eyebrow">Visão geral da unidade</div>
+              <h1 class="h1">Painel da Recepção</h1>
+            </div>
+          </div>
+
+          <div class="grid stats4">
+            <div class="card"><div class="stat-top">Pacientes na unidade</div><div class="metric" id="pnPresent">0</div></div>
+            <div class="card"><div class="stat-top">Aguardando atendimento</div><div class="metric" id="pnWaiting">0</div></div>
+            <div class="card"><div class="stat-top">Em atendimento</div><div class="metric" id="pnOpen">0</div></div>
+            <div class="card"><div class="stat-top">Médicos com ponto ativo</div><div class="metric" id="pnDocs">0</div></div>
+          </div>
+
+          <h3 class="panel-sub">Fluxos de acompanhamento</h3>
+          <div class="grid stats4">
+            <div class="card"><div class="stat-top">✚ Farmácia em andamento</div><div class="metric" id="pnFarm">0</div><div class="stat-sub" id="pnFarmDone">0 finalizados</div></div>
+            <div class="card"><div class="stat-top">◷ Repouso / observação em andamento</div><div class="metric" id="pnRest">0</div><div class="stat-sub" id="pnRestDone">0 finalizados</div></div>
+            <div class="card"><div class="stat-top">↻ Retornos em andamento</div><div class="metric" id="pnReturn">0</div><div class="stat-sub" id="pnReturnDone">0 finalizados</div></div>
+            <div class="card"><div class="stat-top">▣ Saídas médicas justificadas</div><div class="metric" id="pnExit">0</div><div class="stat-sub">registradas</div></div>
+          </div>
+
+          <div class="grid two-col">
+            <div class="card">
+              <div class="section-head"><h3>Em andamento</h3><span class="badge" id="pnOpenBadge">0</span></div>
+              <div id="pnOpenList" class="record-list"></div>
+            </div>
+            <div class="card">
+              <div class="section-head"><h3>Últimos registros</h3></div>
+              <div id="pnRecent" class="record-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Aba Pacientes -->
+        <section class="page" id="page-pacientes">
+          <div class="title-row">
+            <div>
+              <div class="eyebrow">Triagem e Acompanhamento</div>
+              <h1 class="h1">Pacientes na Unidade</h1>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <!-- Formulário de Registrar Chegada -->
+            <div class="card highlight-card">
+              <div class="section-head">
+                <h3>Registrar Chegada do Paciente</h3>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Nome Completo *</label>
+                  <input id="patientName" placeholder="Ex: João da Silva" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label>Data de Nascimento *</label>
+                  <input id="patientBirth" type="date">
+                </div>
+                <div class="field">
+                  <label>CPF / Documento</label>
+                  <input id="patientDoc" placeholder="000.000.000-00" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label>Especialidade Solicitada *</label>
+                  <select id="patientSpec">
+                    <option value="Clínico Geral">Clínico Geral</option>
+                    <option value="Pediatria">Pediatria</option>
+                    <option value="Ortopedia">Ortopedia</option>
+                    <option value="Cardiologia">Cardiologia</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Queixa Principal *</label>
+                  <select id="patientReason">
+                    <option value="">Selecione o sintoma</option>
+                    <option>Febre / Mal-estar</option>
+                    <option>Dor / Desconforto</option>
+                    <option>Queda / Trauma</option>
+                    <option>Problema Respiratório</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="primary" style="flex:2" onclick="registerPatient()">Confirmar e Registrar Chegada</button>
+                <button class="secondary" style="flex:1" onclick="clearPatient()">Limpar</button>
+              </div>
+            </div>
+
+            <!-- Tabela de Pacientes na Unidade -->
+            <div class="card">
+              <div class="section-head">
+                <h3>Fila & Status em Tempo Real</h3>
+                <span class="badge" id="patientCountBadge">0 Pacientes</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Paciente</th>
+                      <th>Especialidade</th>
+                      <th>Status Atual</th>
+                      <th>Chegada</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="patientTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Aba Atendimentos -->
+        <section class="page" id="page-atendimentos">
+          <div class="title-row">
+            <div>
+              <div class="eyebrow">Atendimentos Médicos</div>
+              <h1 class="h1">Fila e Histórico Geral</h1>
+            </div>
+            <div style="display:flex;gap:10px;">
+              
+              <button class="danger-btn" onclick="clearVisitsHistory()">🗑 Limpar Histórico</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Paciente</th>
+                    <th>Especialidade</th>
+                    <th>Médico Responsável</th>
+                    <th>Início</th>
+                    <th>Encerramento</th><th>Destino</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="visitTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Aba Registro de Ponto -->
+        <section class="page" id="page-ponto">
+          <div class="title-row">
+            <div>
+              <div class="eyebrow">Controle de Jornada</div>
+              <h1 class="h1">Registro de Ponto dos Médicos</h1>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
+              <div class="field"><label>De</label><input type="date" id="pontoDe"></div>
+              <div class="field"><label>Até</label><input type="date" id="pontoAte"></div>
+              <button class="primary" onclick="carregarPonto()">Filtrar</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Médico</th><th>CRM</th><th>Especialidade</th><th>Entrada</th><th>Saída</th><th>Duração</th><th>Situação</th></tr></thead>
+                <tbody id="pontoTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Aba Cadastrar Médico -->
+        <section class="page" id="page-cadmedico">
+          <div class="title-row">
+            <div>
+              <div class="eyebrow">Gestão de Profissionais</div>
+              <h1 class="h1">Equipe Médica Cadastrada</h1>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <!-- Formulário Médico -->
+            <div class="card highlight-card">
+              <div class="section-head">
+                <h3>Cadastrar Novo Médico</h3>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>Nome Completo do Médico *</label>
+                  <input id="docName" placeholder="Dr. Nome do Profissional" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label>CRM / UF *</label>
+                  <input id="docCrm" placeholder="123456-PE" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label>Especialidade Atendida *</label>
+                  <select id="docSpec">
+                    <option value="Clínico Geral">Clínico Geral</option>
+                    <option value="Pediatria">Pediatria</option>
+                    <option value="Ortopedia">Ortopedia</option>
+                    <option value="Cardiologia">Cardiologia</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-top:12px">
+                <div class="field"><label>PIN / Senha de acesso do médico *</label><input id="docPin" type="password" placeholder="Mínimo 4 caracteres" autocomplete="new-password"></div>
+                <div class="field"><label>Consentimento (LGPD) *</label><label class="check"><input type="checkbox" id="docConsent" onchange="refreshDocConsent()"> O médico autoriza o cadastro da biometria facial para o ponto</label></div>
+              </div>
+              <div class="actions" style="margin-top:12px">
+                <button class="secondary" id="docFaceBtn" onclick="captureDoctorFace()" disabled>Capturar rosto do médico</button>
+                <span class="hint" id="docFaceStatus" style="align-self:center">Biometria não capturada</span>
+              </div>
+              <div class="actions">
+                <button class="primary" style="width:100%" onclick="registerDoctor()">Salvar e Cadastrar Médico</button>
+              </div>
+            </div>
+
+            <!-- Lista de Médicos Cadastrados com opção de Excluir -->
+            <div class="card">
+              <div class="section-head">
+                <h3>Médicos Registrados</h3><span class="hint">O ponto é batido pelo próprio médico, por reconhecimento facial.</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Médico</th>
+                      <th>CRM</th>
+                      <th>Especialidade</th>
+                      <th>Ponto</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="doctorTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modais -->
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div id="modalContent"></div></div></div>
+  <div class="modal-backdrop face" id="faceBackdrop">
+    <div class="modal wide">
+      <h3 id="faceTitle"></h3>
+      <p id="faceDesc"></p>
+      <div class="camera-box" id="faceBox">
+        <video id="faceVideo" autoplay playsinline muted></video>
+        <canvas class="ov" id="faceOv"></canvas>
+      </div>
+      <div id="faceStatus" class="camera-status">Aguardando enquadramento...</div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="finishFace(null)">Cancelar</button>
+        <button type="button" class="primary" id="faceShoot" onclick="faceShoot()" disabled>Confirmar Biometria</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/face-engine.js"></script>
+  <script src="js/recepcao.js"></script>
+</body>
+</html>

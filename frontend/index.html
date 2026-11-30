@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedControl | Acesso ao Sistema</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="brand"><img src="img/medcontrol-logo.svg" alt="MedControl" class="brand-logo"></div>
+    <p class="tagline">Controle Inteligente de Atendimentos</p>
+    <a class="about-link" href="sobre.html">Conheça o MedControl</a>
+
+    <div id="avisoServidor" style="display:none;margin-top:16px;padding:12px;border-radius:10px;background:#fdecea;color:#a12622;font-size:13px;"></div>
+
+    <div id="areaLogin">
+      <div class="profile-selector" style="margin-top:20px;">
+        <button type="button" class="tab-btn active" onclick="switchTab('recepcao', this)">Recepção</button>
+        <button type="button" class="tab-btn" onclick="switchTab('medico', this)">Médico</button>
+        <button type="button" class="tab-btn" onclick="switchTab('gestor', this)">Gestor</button>
+      </div>
+
+      <form id="formRecepcao" onsubmit="loginPorPerfil(event)">
+        <div class="field">
+          <label for="recUser">Usuário</label>
+          <input type="text" id="recUser" required autocomplete="username" placeholder="Digite seu usuário">
+        </div>
+        <div class="field">
+          <label for="recPass">Senha</label>
+          <input type="password" id="recPass" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="primary btn-block">Entrar na Recepção</button>
+      </form>
+
+      <form id="formMedico" onsubmit="loginMedico(event)" style="display:none;">
+        <div class="field">
+          <label for="medSelect">Médico</label>
+          <select id="medSelect"></select>
+        </div>
+        <div class="field">
+          <label for="medPass">PIN / Senha</label>
+          <input type="password" id="medPass" required autocomplete="current-password" placeholder="••••">
+        </div>
+        <button type="submit" class="primary btn-block">Entrar como Médico</button>
+      </form>
+    </div>
+
+    <form id="formSetup" onsubmit="primeiroAcesso(event)" style="display:none;margin-top:20px;">
+      <h3 style="margin-bottom:6px;">Primeiro acesso</h3>
+      <p class="tagline" style="margin-bottom:14px;">O sistema ainda não tem nenhum administrador. Crie o primeiro agora.</p>
+      <div class="field"><label for="setNome">Nome completo</label><input type="text" id="setNome" required></div>
+      <div class="field"><label for="setLogin">Usuário</label><input type="text" id="setLogin" required autocomplete="username" placeholder="ex.: admin"></div>
+      <div class="field"><label for="setSenha">Senha (mínimo 8 caracteres)</label><input type="password" id="setSenha" required minlength="8" autocomplete="new-password"></div>
+      <div class="field"><label for="setSenha2">Repita a senha</label><input type="password" id="setSenha2" required minlength="8" autocomplete="new-password"></div>
+      <button type="submit" class="primary btn-block">Criar administrador e entrar</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

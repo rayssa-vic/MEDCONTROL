@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: medcontrol
+    runtime: node
+    plan: free
+    region: ohio
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FACE_THRESHOLD
+        value: "0.55"
+      - key: NOME_UNIDADE
+        value: Unidade de Pronto Atendimento
+      - key: FUSO_UNIDADE
+        value: America/Recife

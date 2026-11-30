@@ -1,0 +1,40 @@
+.login-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy), #051329);
+}
+
+.login-card {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  width: min(400px, 90%);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.field label { font-size: 12px; font-weight: 700; color: var(--navy); }
+.field input, .field select { padding: 10px; border: 1px solid #d8e3ee; border-radius: 8px; }
+.btn-block { width: 100%; margin-top: 10px; }
+.about-link { display:inline-block; margin-top:10px; color:var(--blue); font-size:12px; font-weight:700; text-decoration:none; }
+.about-link:hover { text-decoration:underline; }
+.login-card .brand { padding:0; display:flex; justify-content:center; }
+.login-card .brand-logo { width:245px; }
+.first-access-hint { margin:12px 0 0; font-size:11px; color:var(--muted); }
+.camera-box { max-width:460px; min-height:140px; background:#0b2442; border-radius:12px; position:relative; overflow:hidden; margin:12px auto; }
+.camera-box video { width:100%; display:block; transform:scaleX(-1); }
+.camera-box canvas.ov { position:absolute; inset:0; width:100%; height:100%; transform:scaleX(-1); }
+.camera-status { font-size:12px; color:var(--muted); text-align:center; margin-bottom:14px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:10px; }
+.modal h3 { margin:0 0 6px; }
+.modal p { margin:0; font-size:13px; color:var(--muted); }

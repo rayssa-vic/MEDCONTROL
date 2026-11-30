@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedControl | Painel do Gestor</title>
+    <link rel="stylesheet" href="css/gestor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">♡</div>
+            <h2>Med<span>Control</span></h2>
+        </div>
+
+        <p class="menu-label">MENU ADMINISTRATIVO</p>
+
+        <nav>
+            <button class="menu-item active" data-page="inicio">⌂ <span>Visão Geral</span></button>
+            <button class="menu-item" data-page="medicos">♟ <span>Médicos</span></button>
+            <button class="menu-item" data-page="recepcao">♧ <span>Recepção</span></button>
+            <button class="menu-item" data-page="usuarios">♙ <span>Acessos</span></button>
+            <button class="menu-item" data-page="pacientes">♟ <span>Pacientes</span></button>
+            <button class="menu-item" data-page="atendimentos">▦ <span>Atendimentos</span></button>
+            <button class="menu-item" data-page="relatorios">▥ <span>Relatórios</span></button>
+            <button class="menu-item" data-page="previsao">⌁ <span>Previsão de Demanda</span></button>
+        </nav>
+
+        <button class="logout" onclick="sair()">↪ <span>Sair do sistema</span></button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Painel do Gestor</h1>
+                <p>Gerenciamento da unidade de saúde</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">G</div>
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gestor</small>
+                </div>
+            </div>
+        </header>
+
+        <section id="inicio" class="page active">
+
+            <div class="welcome">
+                <div class="welcome-icon">⌂</div>
+                <div>
+                    <h2>Bem-vindo ao painel de gestão!</h2>
+                    <p>Acompanhe os indicadores e o funcionamento da unidade.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-icon">♟</span>
+                    <h2>250</h2>
+                    <p>Total de pacientes</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">♙</span>
+                    <h2>12</h2>
+                    <p>Médicos ativos</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">▦</span>
+                    <h2>48</h2>
+                    <p>Atendimentos hoje</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">◷</span>
+                    <h2>6</h2>
+                    <p>Aguardando atendimento</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Atividade da unidade</h3>
+                        <span class="period">Últimos 7 dias</span>
+                    </div>
+
+                    <div class="chart">
+                        <div class="chart-y">
+                            <span>75</span>
+                            <span>50</span>
+                            <span>25</span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-content">
+                            <div class="chart-bars">
+                                <div class="bar-column"><div class="bar" style="height:42%"></div><small>Seg</small></div>
+                                <div class="bar-column"><div class="bar" style="height:48%"></div><small>Ter</small></div>
+                                <div class="bar-column"><div class="bar" style="height:68%"></div><small>Qua</small></div>
+                                <div class="bar-column"><div class="bar" style="height:66%"></div><small>Qui</small></div>
+                                <div class="bar-column"><div class="bar" style="height:88%"></div><small>Sex</small></div>
+                                <div class="bar-column"><div class="bar" style="height:70%"></div><small>Sáb</small></div>
+                                <div class="bar-column"><div class="bar" style="height:50%"></div><small>Dom</small></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="chart-caption">Quantidade ilustrativa de atendimentos por dia.</p>
+                </div>
+
+                <div class="panel demand-card">
+                    <div class="panel-header">
+                        <h3>Previsão de demanda</h3>
+                    </div>
+
+                    <div class="demand-alert">
+                        <span>⚠</span>
+                        <div>
+                            <strong>Demanda moderada</strong>
+                            <p>Para o próximo período</p>
+                        </div>
+                    </div>
+
+                    <div class="demand-levels">
+                        <div class="level">
+                            <span class="dot green-dot"></span>
+                            Baixa
+                        </div>
+                        <div class="level">
+                            <span class="dot yellow-dot"></span>
+                            Moderada
+                        </div>
+                        <div class="level">
+                            <span class="dot red-dot"></span>
+                            Alta
+                        </div>
+                    </div>
+
+                    <button class="primary-button" data-go="previsao">Ver previsão</button>
+                </div>
+            </div>
+
+            <div class="panel recent-panel">
+                <div class="panel-header">
+                    <h3>Últimos atendimentos</h3>
+                    <button class="text-button" data-go="atendimentos">Ver todos →</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Paciente</th><th>Médico</th><th>Horário</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ana Oliveira</td><td>Dr. Carlos Silva</td><td>08:00</td><td><span class="status blue">Em atendimento</span></td></tr>
+                            <tr><td>João Santos</td><td>Dra. Paula Lima</td><td>09:00</td><td><span class="status yellow">Aguardando</span></td></tr>
+                            <tr><td>Maria Costa</td><td>Dr. Carlos Silva</td><td>10:00</td><td><span class="status green">Concluído</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="medicos" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Equipe médica</h3>
+                </div>
+                <p class="section-description">Acompanhamento dos profissionais cadastrados na unidade.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Nome</th><th>Especialidade</th><th>Atendimentos hoje</th><th>Situação</th></tr></thead>
+                        <tbody>
+                            <tr><td>Dr. Carlos Silva</td><td>Clínico geral</td><td>12</td><td><span class="status green">Ativo</span></td></tr>
+                            <tr><td>Dra. Paula Lima</td><td>Pediatria</td><td>10</td><td><span class="status green">Ativo</span></td></tr>
+                            <tr><td>Dr. Marcos Souza</td><td>Cardiologia</td><td>8</td><td><span class="status green">Ativo</span></td></tr>
+                            <tr><td>Dra. Fernanda Alves</td><td>Dermatologia</td><td>6</td><td><span class="status yellow">Ausente</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="recepcao" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Recepção</h3>
+                </div>
+                <p class="section-description">Acompanhamento das atividades da recepção.</p>
+
+                <div class="stats inner-stats">
+                    <div class="stat-card"><h2>18</h2><p>Agendamentos hoje</p></div>
+                    <div class="stat-card"><h2>6</h2><p>Pacientes aguardando</p></div>
+                    <div class="stat-card"><h2>42</h2><p>Cadastros realizados</p></div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Funcionário</th><th>Função</th><th>Atendimentos registrados</th><th>Situação</th></tr></thead>
+                        <tbody>
+                            <tr><td>Mariana Souza</td><td>Recepcionista</td><td>25</td><td><span class="status green">Ativo</span></td></tr>
+                            <tr><td>Lucas Pereira</td><td>Recepcionista</td><td>17</td><td><span class="status green">Ativo</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="pacientes" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Pacientes cadastrados</h3>
+                </div>
+                <p class="section-description">Visão geral dos pacientes registrados na unidade.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Nome</th><th>Última consulta</th><th>Médico responsável</th><th>Situação</th></tr></thead>
+                        <tbody>
+                            <tr><td>Ana Oliveira</td><td>10/04/2025</td><td>Dr. Carlos Silva</td><td><span class="status green">Ativo</span></td></tr>
+                            <tr><td>João Santos</td><td>08/04/2025</td><td>Dra. Paula Lima</td><td><span class="status green">Ativo</span></td></tr>
+                            <tr><td>Maria Costa</td><td>05/04/2025</td><td>Dr. Carlos Silva</td><td><span class="status yellow">Retorno</span></td></tr>
+                            <tr><td>Pedro Lima</td><td>02/04/2025</td><td>Dr. Marcos Souza</td><td><span class="status green">Ativo</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="atendimentos" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Atendimentos da unidade</h3>
+                </div>
+                <p class="section-description">Acompanhamento dos atendimentos realizados e pendentes.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Paciente</th><th>Médico</th><th>Data</th><th>Horário</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Ana Oliveira</td><td>Dr. Carlos Silva</td><td>16/11/2026</td><td>08:00</td><td><span class="status blue">Em atendimento</span></td></tr>
+                            <tr><td>João Santos</td><td>Dra. Paula Lima</td><td>16/11/2026</td><td>09:00</td><td><span class="status yellow">Aguardando</span></td></tr>
+                            <tr><td>Maria Costa</td><td>Dr. Carlos Silva</td><td>16/11/2026</td><td>10:00</td><td><span class="status green">Concluído</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="relatorios" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Relatórios da unidade</h3>
+                </div>
+                <p class="section-description">Indicadores gerais para acompanhamento da gestão.</p>
+
+                <div class="report-grid">
+                    <div class="report-item"><span>Pacientes cadastrados</span><strong>250</strong></div>
+                    <div class="report-item"><span>Atendimentos hoje</span><strong>48</strong></div>
+                    <div class="report-item"><span>Médicos ativos</span><strong>12</strong></div>
+                    <div class="report-item"><span>Atendimentos pendentes</span><strong>6</strong></div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="usuarios" class="page">
+            <div class="panel">
+                <div class="panel-header"><h3>Cadastrar acesso da Recepção</h3></div>
+                <p class="section-description">Crie um usuário e uma senha exclusivos para a equipe da recepção.</p>
+                <form id="formUsuarioRecepcao" class="user-create-form">
+                    <div class="field"><label for="novoUsuarioNome">Nome completo</label><input id="novoUsuarioNome" type="text" minlength="3" maxlength="150" required></div>
+                    <div class="field"><label for="novoUsuarioLogin">Nome de usuário</label><input id="novoUsuarioLogin" type="text" minlength="3" maxlength="40" autocomplete="off" required></div>
+                    <div class="field"><label for="novoUsuarioSenha">Senha (mínimo 8 caracteres)</label><input id="novoUsuarioSenha" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+                    <button type="submit" class="primary-button" id="btnCriarUsuario">Criar acesso da Recepção</button>
+                </form>
+                <p id="usuarioFeedback" role="status" style="margin-top:12px"></p>
+            </div>
+            <div class="panel" style="margin-top:20px">
+                <div class="panel-header"><h3>Usuários cadastrados</h3></div>
+                <div class="table-wrapper"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Cadastro</th></tr></thead><tbody id="listaUsuarios"><tr><td colspan="4">Carregando...</td></tr></tbody></table></div>
+            </div>
+        </section>
+
+        <section id="previsao" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Previsão de Demanda</h3>
+                </div>
+
+                <p class="section-description">
+                    Análise demonstrativa da previsão de procura por atendimentos na unidade.
+                </p>
+
+                <div class="prediction-box">
+                    <div class="prediction-icon">⚠</div>
+                    <div>
+                        <h2>Demanda moderada</h2>
+                        <p>Previsão ilustrativa para o próximo período.</p>
+                    </div>
+                </div>
+
+                <h3 class="subheading">Níveis de demanda</h3>
+
+                <div class="demand-list">
+                    <div><span class="dot green-dot"></span><strong>Baixa:</strong> menor procura por atendimentos.</div>
+                    <div><span class="dot yellow-dot"></span><strong>Moderada:</strong> procura dentro da média esperada.</div>
+                    <div><span class="dot red-dot"></span><strong>Alta:</strong> maior procura por atendimentos.</div>
+                </div>
+
+                <p class="notice">
+                    Esta tela é apenas demonstrativa. A previsão real deverá ser alimentada pelo modelo de Machine Learning, utilizando os registros históricos da unidade.
+                </p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/gestor.js"></script>
+<script src="js/gestor-usuarios.js"></script>
+</body>
+</html>

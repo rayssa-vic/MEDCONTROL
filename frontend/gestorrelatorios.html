@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedControl | Relatórios</title>
+  <link rel="stylesheet" href='css/gestorpaginas.css'>
+</head>
+<body class="gp" data-page="relatorios">
+  <div class="gp-layout">
+    <aside class="gp-sidebar" id="gpSidebar" aria-label="Menu administrativo"></aside>
+
+    <main class="gp-main">
+      <header class="gp-top">
+        <div>
+          <h1>Relatórios</h1>
+          <p>Indicadores consolidados da unidade</p>
+        </div>
+        <div class="gp-user">
+          <div class="gp-avatar" id="gpAvatar">G</div>
+          <div><strong id="gpUserName">Administrador</strong><span>Gestor</span></div>
+        </div>
+      </header>
+
+      <p class="print-only" id="printHead"></p>
+
+      <div class="toolbar no-print">
+        <div class="fld"><label for="rPeriod">Período</label>
+          <select id="rPeriod"><option value="1">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></div>
+        <div class="actions">
+          <button type="button" class="btn" id="btnPrint">🖶 Imprimir / salvar PDF</button>
+          <button type="button" class="btn secondary" id="btnCsv">⇩ Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-ic" aria-hidden="true">☎</div><b id="kArr">0</b><span>Chegadas</span><small>média por dia: <span id="kDaily">0</span></small></div>
+        <div class="stat"><div class="stat-ic" aria-hidden="true">▦</div><b id="kDone">0</b><span>Atendimentos encerrados</span><small>taxa de encerramento: <span id="kRate">—</span></small></div>
+        <div class="stat"><div class="stat-ic" aria-hidden="true">◷</div><b id="kAvg">—</b><span>Tempo médio total</span><small>da chegada ao encerramento</small></div>
+        <div class="stat"><div class="stat-ic" aria-hidden="true">↗</div><b id="kPeak">—</b><span>Horário de pico</span><small>mais chegadas no período</small></div>
+      </div>
+
+      <div class="cols">
+        <section class="card">
+          <div class="card-head"><h2 id="chartTitle">Chegadas</h2></div>
+          <div class="chart" id="chart"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Queixas mais frequentes</h2></div>
+          <div id="complaints"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2>Por especialidade</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Especialidade</th><th>Chegadas</th><th>Encaminhados</th><th>Encerrados</th><th>Tempo médio</th></tr></thead>
+            <tbody id="specTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="cols">
+        <section class="card">
+          <div class="card-head"><h2>Desempenho por médico</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Médico</th><th>Especialidade</th><th>Encerrados</th><th>Tempo médio</th><th>Horas de ponto</th></tr></thead>
+              <tbody id="docTable"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Fluxos da unidade</h2></div>
+          <div id="fxSummary" class="records"></div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="gp-modal" id="gpModal" hidden role="dialog" aria-modal="true" aria-labelledby="gpModalTitle">
+    <div class="gp-modal-box">
+      <button type="button" class="gp-modal-close" id="gpModalClose" aria-label="Fechar">×</button>
+      <div id="gpModalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/gestorpaginas.js"></script>
+</body>
+</html>
